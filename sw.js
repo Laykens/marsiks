@@ -1,6 +1,6 @@
 // Keeps the game on the device. The page itself is asked for anew each time, so updates arrive at once.
-const CACHE = 'marsiks-b0a0433d8d';
-const FILES = ['./index.html', './game-b0a0433d8d.bin', './logo-180.png', './manifest.json'];
+const CACHE = 'marsiks-5b02f1f7a9';
+const FILES = ['./index.html', './game-5b02f1f7a9.bin', './logo-180.png', './manifest.json'];
 self.addEventListener('install', (e) => e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting())));
 self.addEventListener('activate', (e) => e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k.startsWith('marsiks-') && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', (e) => {
@@ -8,7 +8,7 @@ self.addEventListener('fetch', (e) => {
   if (e.request.mode === 'navigate') {
     const old = () => caches.match('./index.html');
     const late = new Promise((r) => setTimeout(r, 4000)).then(old);
-    const fresh = fetch(e.request).then((r) => (r.ok ? r : old().then((o) => o ?? r))).catch(old);
+    const fresh = fetch(e.request, { cache: 'no-cache' }).then((r) => (r.ok ? r : old().then((o) => o ?? r))).catch(old);
     e.respondWith(Promise.race([fresh, late]).then((r) => r ?? fresh));
   } else e.respondWith(caches.match(e.request).then((r) => r ?? fetch(e.request)));
 });
