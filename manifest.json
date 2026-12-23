@@ -1,0 +1,23 @@
+{
+ "name": "Marsik's",
+ "short_name": "Marsik's",
+ "description": "Гра про ресторан: готуй, продавай, збирай гроші й розширюй заклад.",
+ "lang": "uk",
+ "start_url": "./index.html",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#2f7358",
+ "theme_color": "#2f7358",
+ "icons": [
+  {
+   "src": "logo-180.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  },
+  {
+   "src": "logo-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}
