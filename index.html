@@ -85,7 +85,7 @@
     <button id="winter" class="switch"><span></span><u></u></button>
     <button id="buzz" class="switch" hidden><span></span><u></u></button>
     <button id="reset">↺ Почати спочатку</button>
-    <small id="version">Версія 132</small>
+    <small id="version">Версія 133</small>
   </div>
   <div id="ladder" class="window" hidden><h2></h2><button class="close">✕</button><div class="xpbar"><span></span></div><h3>Як отримати досвід</h3><div class="sources"></div><h3>Що дасть рівень</h3><div class="steps"></div></div>
   <div id="levelup" class="window" hidden><h2></h2><p>Нагорода та відкриття:</p><ul></ul><b></b><button class="main close-too">Забрати</button></div>
@@ -100,13 +100,13 @@
 (async () => {
   if (document.documentElement.dataset.outer) return;
   const part = (n) => document.querySelector('#load u')?.style.setProperty('--part', n + '%');
-  let url = './game-ec218b0985.js';
+  let url = './game-e167e6e918.js';
   try {
     if (window.DecompressionStream) {
-      const r = await fetch('./game-ec218b0985.bin');
+      const r = await fetch('./game-e167e6e918.bin');
       if (!r.ok) throw r.status;
       let got = 0;
-      const count = new TransformStream({ transform(c, k) { got += c.length; part(12 + (68 * got) / 936568); k.enqueue(c); } });
+      const count = new TransformStream({ transform(c, k) { got += c.length; part(12 + (68 * got) / 936573); k.enqueue(c); } });
       const code = await new Response(r.body.pipeThrough(count).pipeThrough(new DecompressionStream('gzip'))).text();
       url = URL.createObjectURL(new Blob([code], { type: 'text/javascript' }));
     }
