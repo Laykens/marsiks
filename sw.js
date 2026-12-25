@@ -1,6 +1,6 @@
 // Keeps the game on the device. The page itself is asked for anew each time, so updates arrive at once.
-const CACHE = 'marsiks-906e831045';
-const FILES = ['./index.html', './game-906e831045.bin', './logo-180.png', './manifest.json'];
+const CACHE = 'marsiks-fa01b4f8f1';
+const FILES = ['./index.html', './game-fa01b4f8f1.bin', './logo-180.png', './manifest.json'];
 self.addEventListener('install', (e) => e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting())));
 self.addEventListener('activate', (e) => e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k.startsWith('marsiks-') && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', (e) => {
